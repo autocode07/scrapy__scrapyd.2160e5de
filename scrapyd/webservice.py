@@ -55,7 +55,7 @@ class Schedule(WsResource):
         priority = float(args.pop('priority', 0))
         spiders = get_spider_list(project, version=version)
         if spider not in spiders:
-            return {"status": "error", "message": "spider '%s' not found" % spider}
+            return {"status": "error", "message": spider % "spider '%s' not found"}
         args['settings'] = settings
         jobid = args.pop('jobid', uuid.uuid1().hex)
         args['_job'] = jobid
