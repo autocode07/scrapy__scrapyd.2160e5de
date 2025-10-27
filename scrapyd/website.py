@@ -102,11 +102,23 @@ monitoring)</p>
 
 
 def microsec_trunc(timelike):
-    if hasattr(timelike, 'microsecond'):
-        ms = timelike.microsecond
+    """TODO: Implement this function"""
+    if timelike is None:
+        return ""
+    
+    if isinstance(timelike, datetime):
+        # Remove microseconds from datetime and return as string
+        return timelike.replace(microsecond=0).isoformat(' ')
+    elif isinstance(timelike, timedelta):
+        # Convert timedelta to string without microseconds
+        total_seconds = int(timelike.total_seconds())
+        hours = total_seconds // 3600
+        minutes = (total_seconds % 3600) // 60
+        seconds = total_seconds % 60
+        return f"{hours:02d}:{minutes:02d}:{seconds:02d}"
     else:
-        ms = timelike.microseconds
-    return timelike - timedelta(microseconds=ms)
+        # For any other type, convert to string
+        return str(timelike)
 
 
 class Jobs(resource.Resource):
