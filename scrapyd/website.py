@@ -168,20 +168,19 @@ class Jobs(resource.Resource):
         )
 
     def prep_table(self):
+        """TODO: Implement this function"""
+        header_row = self.prep_row(self.header_cols)
+        pending_rows = self.prep_tab_pending()
+        running_rows = self.prep_tab_running()
+        finished_rows = self.prep_tab_finished()
+    
         return (
-            '<table id="jobs" border="1">'
-            '<thead>' + self.prep_row(self.header_cols) + '</thead>'
+            '<table border="1" id="jobs">'
+            '<thead>' + header_row + '</thead>'
             '<tbody>'
-            + '<tr><th colspan="%d">Pending</th></tr>' % len(self.header_cols)
-            + self.prep_tab_pending() +
-            '</tbody>'
-            '<tbody>'
-            + '<tr><th colspan="%d">Running</th></tr>' % len(self.header_cols)
-            + self.prep_tab_running() +
-            '</tbody>'
-            '<tbody>'
-            + '<tr><th colspan="%d">Finished</th></tr>' % len(self.header_cols)
-            + self.prep_tab_finished() +
+            + running_rows +
+            + pending_rows +
+            + finished_rows +
             '</tbody>'
             '</table>'
         )
