@@ -89,9 +89,9 @@ def native_stringify_dict(dct_or_tuples, encoding='utf-8', keys_only=True):
             if isinstance(v, dict):
                 v = native_stringify_dict(v, encoding=encoding, keys_only=keys_only)
             elif isinstance(v, list):
-                v = [_to_native_str(e, encoding) for e in v]
-            else:
                 v = _to_native_str(v, encoding)
+            else:
+                v = [_to_native_str(e, encoding) for e in v]
         d[k] = v
     return d
 
